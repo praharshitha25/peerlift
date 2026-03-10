@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PeerLift | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div class="particles"></div>
+
+  <div class="navbar">
+
+  <div class="logo">PeerLift</div>
+
+  <div class="nav-links">
+
+  <a href="dashboard.html">Dashboard</a>
+  <a href="post-doubt.html">Post Doubt</a>
+  <a href="view-doubts.html">Help Others</a>
+  <a href="my-doubts.html">My Doubts</a>
+  <a href="leaderboard.html">Leaderboard</a>
+  <a href="profile.html">Profile</a>
+
+  </div>
+
+  </div>
+  <div class="particles"></div>
+
+  <h2 id="welcome"></h2>
+
+  <div class="stats">
+    <p>Doubts Posted: <span id="postedCount">0</span></p>
+    <p>Doubts Solved: <span id="solvedCount">0</span></p>
+    <p>Total Points: <span id="points">0</span></p>
+  </div>
+
+  <div class="dashboard">
+    <a href="post-doubt.html">Post a Doubt</a>
+    <a href="view-doubts.html">
+      View Doubts <span id="newDoubtsBadge"></span>
+   </a>
+    <a href="my-doubts.html">My Doubts</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="profile.html">My Profile</a>
+
+  </div>
+
+  <button onclick="logout()">Logout</button>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

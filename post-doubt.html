@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PeerLift | Post a Doubt</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="particles"></div>
+
+  <div class="navbar">
+
+ <div class="logo">PeerLift</div>
+
+ <div class="nav-links">
+
+<a href="dashboard.html">Dashboard</a>
+<a href="post-doubt.html">Post Doubt</a>
+<a href="view-doubts.html">Help Others</a>
+<a href="my-doubts.html">My Doubts</a>
+<a href="leaderboard.html">Leaderboard</a>
+<a href="profile.html">Profile</a>
+
+</div>
+
+</div>
+
+<h2>Post a Doubt</h2>
+
+<input id="subject" placeholder="Subject">
+
+<textarea id="question" placeholder="Enter your doubt"></textarea>
+
+<label>
+  <input type="checkbox" id="comfort">
+  Comfort Mode (Step-by-step explanation)
+</label>
+
+<br><br>
+
+<select id="pace">
+  <option>Very Basic</option>
+  <option>Medium</option>
+  <option>Exam Oriented</option>
+</select>
+
+<br><br>
+
+<label>
+  <input type="checkbox" id="anon">
+  Post Anonymously
+</label>
+
+<br><br>
+
+<button onclick="postDoubt()">Submit</button>
+
+<script src="js/doubts.js"></script>
+
+</body>
+</html>_

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PeerLift | View Doubts</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+ <div class="particles"></div>
+
+  <div class="navbar">
+
+  <div class="logo">PeerLift</div>
+
+  <div class="nav-links">
+
+  <a href="dashboard.html">Dashboard</a>
+  <a href="post-doubt.html">Post Doubt</a>
+  <a href="view-doubts.html">Help Others</a>
+  <a href="my-doubts.html">My Doubts</a>
+  <a href="leaderboard.html">Leaderboard</a>
+  <a href="profile.html">Profile</a>
+
+  </div>
+
+</div>
+<h2>View Doubts (Help Others)</h2>
+
+<div id="doubts"></div>
+
+<script src="js/doubts.js"></script>
+
+<script>
+
+const doubts = JSON.parse(localStorage.getItem("doubts")) || [];
+const currentUser = JSON.parse(localStorage.getItem("user"));
+
+if(!currentUser){
+alert("Please login first");
+window.location.href="index.html";
+}
+
+let html = "";
+
+
+// SHOW ONLY DOUBTS FROM OTHER USERS
+doubts
+.filter(d => d.askedBy !== currentUser.roll)
+.forEach(d => {
+
+let statusText = "";
+
+if(d.status === "OPEN"){
+statusText = "🟢 Open";
+}
+
+if(d.status === "DISCUSSION"){
+statusText = "🟡 Discussion";
+}
+
+if(d.status === "RESOLVED"){
+statusText = "✅ Resolved";
+}
+
+html += `
+<div class="doubt-box">
+
+<p>📚 <b>Subject:</b> ${d.subject}</p>
+
+<p>❓ ${d.question}</p>
+
+<p>🟢 <b>Status:</b> ${statusText}</p>
+
+<p>⚡ <b>Pace:</b> ${d.pace}</p>
+
+<p>🧠 <b>Comfort Mode:</b> ${d.comfortMode ? "Yes" : "No"}</p>
+
+<p>👤 <b>Asked By:</b> ${
+d.anonymous ? "Anonymous Student" : getUserName(d.askedBy)
+}</p>
+
+${
+d.status !== "RESOLVED"
+? `<button onclick="openDiscussion(${d.id})">Join Discussion</button>`
+: `<span><i>Discussion Closed</i></span>`
+}
+
+</div>
+
+<hr>
+`;
+
+});
+
+
+if(html === ""){
+html = "<p>No doubts available right now.</p>";
+}
+
+document.getElementById("doubts").innerHTML = html;
+
+</script>
+
+</body>
+</html>
